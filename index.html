@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康紀錄表</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>健康紀錄表</h1>
+        <p>記錄您的每日生理數據，守護健康</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 輸入表單 -->
+        <div class="card">
+            <div class="card-header">
+                <h2>新增紀錄</h2>
+            </div>
+            <div class="card-body">
+                <form id="healthForm">
+                    <div class="vital-grid">
+
+                        <div class="vital-item">
+                            <label for="heartRate">
+                                <span class="vital-badge badge-heart">❤️</span>
+                                心跳 (bpm)
+                            </label>
+                            <input type="number" id="heartRate" min="30" max="200"
+                                   placeholder="例：72" required>
+                        </div>
+
+                        <div class="vital-item">
+                            <label for="bloodPressure">
+                                <span class="vital-badge badge-bp">🩺</span>
+                                血壓（收縮/舒張）
+                            </label>
+                            <input type="text" id="bloodPressure"
+                                   pattern="^\d{2,3}/\d{2,3}$"
+                                   placeholder="例：120/80" required>
+                        </div>
+
+                        <div class="vital-item">
+                            <label for="bodyTemp">
+                                <span class="vital-badge badge-temp">🌡️</span>
+                                體溫 (°C)
+                            </label>
+                            <input type="number" id="bodyTemp" step="0.1"
+                                   min="35" max="42" placeholder="例：36.5" required>
+                        </div>
+
+                        <div class="vital-item">
+                            <label for="respRate">
+                                <span class="vital-badge badge-breath">💨</span>
+                                呼吸頻率（次/分）
+                            </label>
+                            <input type="number" id="respRate" min="5" max="40"
+                                   placeholder="例：16" required>
+                        </div>
+
+                    </div>
+                    <button type="submit" class="btn btn-primary">＋ 新增紀錄</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 查詢區 -->
+        <div class="card">
+            <div class="card-header">
+                <h2>查詢紀錄</h2>
+            </div>
+            <div class="card-body">
+                <form id="searchForm">
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="searchKeyword">關鍵字</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔍</span>
+                                <input type="text" id="searchKeyword"
+                                       placeholder="搜尋數值，例：120/80">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateFrom">起始日期</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📅</span>
+                                <input type="date" id="dateFrom">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateTo">結束日期</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📅</span>
+                                <input type="date" id="dateTo">
+                            </div>
+                        </div>
+                        <button type="button" id="clearSearch" class="btn btn-secondary">
+                            ✕ 清除篩選
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 紀錄列表 -->
+        <div class="card">
+            <div class="card-header">
+                <h2>紀錄列表</h2>
+                <button id="downloadBtn" class="btn btn-download">⬇ 下載 JSON</button>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <div class="table-wrapper">
+                    <table id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th>時間</th>
+                                <th>❤️ 心跳 (bpm)</th>
+                                <th>🩺 血壓</th>
+                                <th>🌡️ 體溫 (°C)</th>
+                                <th>💨 呼吸頻率</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+
+    <script src="script.js"></script>
+</body>
+</html>
